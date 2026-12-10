@@ -11,6 +11,10 @@ Local React dashboard and Node.js autopilot for the Azzurro Hotels practice/fina
 
 The API key is held by the local Node process only; it is not saved or sent to the frontend after connection. Alternatively, copy `.env.example` to `.env`, add `HOTEL_API_KEY`, and restart the server. Keep `.env` private (it is gitignored). For a production build, run `npm run build` then `npm start`; open <http://127.0.0.1:3001>.
 
+## Hosted dashboard (GitHub Pages)
+
+The dashboard is also published at <https://ravindrapal211050.github.io/staywise/>. The agent itself still runs on your computer: run `npm start` in the project folder, then open the hosted page. It connects to the local agent at `http://127.0.0.1:3001`, which accepts requests only from that origin. Your API key never leaves your machine.
+
 ## What autopilot handles
 
 - Polls hotel status, rooms, events, and the hourly booking report. All outbound requests share a serialized limiter with a 250 ms minimum gap.

@@ -11,11 +11,23 @@ const initialState = {
   counts: { occupied: 0, dirty: 0, available: 0 },
 };
 
+// Served locally, the dashboard talks to its own server. Served from GitHub Pages,
+// it talks to the agent running on this computer (npm start → port 3001).
+const LOCAL_HOSTS = ["localhost", "127.0.0.1"];
+const API_BASE = LOCAL_HOSTS.includes(window.location.hostname) ? "" : "http://127.0.0.1:3001";
+
 async function request(path, options) {
-  const response = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...options?.headers },
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...options?.headers },
+    });
+  } catch {
+    throw new Error(API_BASE
+      ? "Cannot reach the local agent. Run `npm start` in the project folder, then refresh."
+      : "Cannot reach the local server.");
+  }
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || "Something went wrong.");
   return result;

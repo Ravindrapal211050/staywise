@@ -9,7 +9,7 @@ export default {
   output: {
     path: path.resolve(root, "dist"),
     filename: "assets/main.js",
-    publicPath: "/",
+    publicPath: "auto",
     clean: true,
   },
   resolve: {
