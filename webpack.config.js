@@ -4,7 +4,7 @@ import CopyWebpackPlugin from "copy-webpack-plugin";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
-export default {
+export default (_env, argv = {}) => ({
   entry: "./src/main.jsx",
   output: {
     path: path.resolve(root, "dist"),
@@ -22,7 +22,7 @@ export default {
         exclude: /node_modules/,
         use: {
           loader: "babel-loader",
-          options: { presets: [["@babel/preset-react", { runtime: "automatic" }]] },
+          options: { presets: [["@babel/preset-react", { runtime: "automatic", development: argv.mode !== "production" }]] },
         },
       },
       {
@@ -49,4 +49,4 @@ export default {
     historyApiFallback: true,
     proxy: [{ context: ["/api/local"], target: "http://127.0.0.1:3001" }],
   },
-};
+});
